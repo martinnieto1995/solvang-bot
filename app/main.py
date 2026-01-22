@@ -5,6 +5,9 @@ import re
 from datetime import datetime
 
 app = FastAPI(title="Solvang WhatsApp Bot")
+@app.get("/health")
+def health():
+    return {"status": "ok"}
 
 # -------------------------
 # Memoria simple en RAM
@@ -105,11 +108,11 @@ def ask_dates_msg():
         "3️⃣ Tipo de depto\n\n"
         "📅 ¿Qué fechas buscás?\n"
         "Ej: 10/2 al 15/2\n\n"
-        "ℹ️ Trabajamos hasta el **7 de marzo**."
+        "ℹ️ Trabajamos durante la temporada de verano, hasta el 7 de marzo."
     )
 
 def ask_people_msg():
-    return "👥 ¿Cuántas personas serían? (máx. 6)"
+    return "👥 ¿Cuántas personas serían? (máx. 6 por departamento)"
 
 def ask_pref_msg():
     return (
@@ -179,10 +182,9 @@ def twilio_whatsapp(
         if step == "ask_dates":
             if not dates_within_season(msg):
                 reply = (
-                    "⚠️ Gracias por tu consulta.\n\n"
+                    "🙏 Gracias por tu consulta.\n\n"
                     "Actualmente trabajamos hasta el **7 de marzo**.\n"
-                    "Si buscás fechas posteriores, te va a atender una persona.\n\n"
-                    "Escribí **humano** para continuar."
+                    "Si querés, te derivo con una persona para verlo en detalle.\n\n"
                 )
             else:
                 data["fechas"] = msg
